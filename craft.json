@@ -1,0 +1,258 @@
+{
+  "version": 7,
+  "name": "make a web application on",
+  "request": "make a web application on which i can soleve these questions it is a platform like a leetcode but with these following questions only also save answers locally \ni want to solve these problem in both java and javascript\nalso pass test cases after run automatically\n\nLevel 1: Basic JavaScript (Must Practice)\n1. Reverse a string.\n2. Check whether a string is a palindrome.\n3. Find the largest number in an array.\n4. Find the smallest number in an array.\n5. Find the second-largest number in an array.\n6. Find the sum of all elements in an array.\n7. Count vowels in a string.\n8. Count the number of characters in a string.\n9. Remove duplicate elements from an array.\n10. Find duplicate elements in an array.\n11. Find even and odd numbers from an array.\n12. Check whether a number is prime.\n13. Print the Fibonacci series.\n14. Calculate the factorial of a number.\n15. Find the sum of digits of a number.\nLevel 2: Arrays and Strings\n16. Find the missing number in an array.\n17. Move all zeros to the end of an array.\n18. Sort an array without using sort().\n19. Find the intersection of two arrays.\n20. Find the union of two arrays.\n21. Find the frequency of each element in an array.\n22. Find the first non-repeating character in a string.\n23. Find the first repeating character in a string.\n24. Check whether two strings are anagrams.\n25. Find the longest word in a sentence.\n26. Capitalize the first letter of every word.\n27. Find the maximum difference between two array elements.\n28. Rotate an array by one position.\n29. Merge two sorted arrays.\n30. Find pairs whose sum equals a target value.\nLevel 3: JavaScript Methods and Logic\n31. Remove duplicates using filter().\n32. Find the maximum number using reduce().\n33. Calculate the sum using reduce().\n34. Convert an array of strings to uppercase using map().\n35. Filter numbers greater than 10.\n36. Find the total price of products using reduce().\n37. Sort an array of objects by age.\n38. Group objects based on a property.\n39. Flatten a nested array.\n40. Convert an array into an object using reduce().\nLevel 4: Objects and Practical JavaScript\n41. Count the frequency of characters using an object.\n42. Find a property value inside a nested object.\n43. Merge two objects.\n44. Check whether two objects have the same properties and values.\n45. Remove a property from an object.\n46. Convert an object into an array.\n47. Find employees whose salary is greater than 30,000.\n48. Sort employee objects by salary.\n49. Group employees by department.\n50. Create a deep copy of an object.\nLevel 5: Basic React Coding Questions\n51. Create a counter using useState.\n52. Create a show/hide password functionality.\n53. Create a toggle button.\n54. Display a list using map().\n55. Implement search filtering in a list.\n56. Create a form with controlled inputs.\n57. Add and delete items from a todo list.\n58. Implement a checkbox select-all functionality.\n59. Fetch API data using useEffect.\n60. Display loading and error states while fetching API data.",
+  "target": {
+    "kind": "none"
+  },
+  "stack": "Rust + macroquad",
+  "status": "ready",
+  "note": "Ready: 3 of 4 checks pass, 4 of 4 claims hold; 1 comparison remains unverified.",
+  "created_ms": 1797673229629,
+  "updated_ms": 1797873241199,
+  "checks": [
+    {
+      "round": 1,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`python3 -m compileall -q -f -x [\\\\/](\\.?venv|node_modules|\\.git)[\\\\/] .` passed.",
+      "artifacts": [],
+      "at_ms": 1797674971670
+    },
+    {
+      "round": 1,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1440×900).",
+      "artifacts": [
+        "checks\\round-1\\screenshot.png"
+      ],
+      "at_ms": 1797674973584
+    },
+    {
+      "round": 1,
+      "check": "game-self-test",
+      "passed": true,
+      "similarity": null,
+      "note": "The self-test plays the core loop: move (Opened problem 1 then problem 2; editor starter changed from reverseString() to isPalindrome().), act (Ran 3 automatic JavaScript tests: 3 passed with a correct answer; wrong answer was rejected.), hud (Problem list, description, signature, editor, run/submit buttons, results and progress counter are all drawn; 60 problems loaded.).",
+      "artifacts": [
+        "checks\\round-1\\self-test.json"
+      ],
+      "at_ms": 1797674974573,
+      "claims": [
+        {
+          "title": "In play, the player moves",
+          "passed": true
+        },
+        {
+          "title": "In play, the player's main action works",
+          "passed": true
+        },
+        {
+          "title": "In play, the on-screen information is drawn",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 11 values (11 with a source, 0 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1797674974574,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 2,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`python3 -m compileall -q -f -x [\\\\/](\\.?venv|node_modules|\\.git)[\\\\/] .` passed.",
+      "artifacts": [],
+      "at_ms": 1797675386727
+    },
+    {
+      "round": 2,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1440×900).",
+      "artifacts": [
+        "checks\\round-2\\screenshot.png"
+      ],
+      "at_ms": 1797675388776
+    },
+    {
+      "round": 2,
+      "check": "game-self-test",
+      "passed": true,
+      "similarity": null,
+      "note": "The self-test plays the core loop: move (Opened problem 1 then problem 2; editor starter changed from reverseString() to isPalindrome().), act (Ran 3 automatic JavaScript tests: 3 passed with a correct answer; wrong answer was rejected.), hud (Problem list, description, signature, editor, run/submit buttons, results and progress counter are all drawn; 60 problems loaded.).",
+      "artifacts": [
+        "checks\\round-2\\self-test.json"
+      ],
+      "at_ms": 1797675389830,
+      "claims": [
+        {
+          "title": "In play, the player moves",
+          "passed": true
+        },
+        {
+          "title": "In play, the player's main action works",
+          "passed": true
+        },
+        {
+          "title": "In play, the on-screen information is drawn",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 11 values (11 with a source, 0 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1797675389830,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 3,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`python3 -m compileall -q -f -x [\\\\/](\\.?venv|node_modules|\\.git)[\\\\/] .` passed.",
+      "artifacts": [],
+      "at_ms": 1797860259473
+    },
+    {
+      "round": 3,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1440×900).",
+      "artifacts": [
+        "checks\\round-0\\screenshot.png"
+      ],
+      "at_ms": 1797860261901
+    },
+    {
+      "round": 3,
+      "check": "game-self-test",
+      "passed": true,
+      "similarity": null,
+      "note": "The self-test plays the core loop: move (Opened problem 1 then problem 2; starter changed from reverseString() to isPalindrome() in all three languages.), act (Ran 3 automatic JavaScript tests: 3 passed with a correct answer; wrong answer was rejected.), hud (Problem list, description, signature, editor, JavaScript/Java/Python tabs, run/submit buttons, results and progress counter are all drawn; 60 problems loaded.).",
+      "artifacts": [
+        "checks\\round-0\\self-test.json"
+      ],
+      "at_ms": 1797860263396,
+      "claims": [
+        {
+          "title": "In play, the player moves",
+          "passed": true
+        },
+        {
+          "title": "In play, the player's main action works",
+          "passed": true
+        },
+        {
+          "title": "In play, the on-screen information is drawn",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"python\"",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 13 values (13 with a source, 0 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1797860263397,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 4,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`python3 -m compileall -q -f -x [\\\\/](\\.?venv|node_modules|\\.git)[\\\\/] .` passed.",
+      "artifacts": [],
+      "at_ms": 1797873210380
+    },
+    {
+      "round": 4,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1440×900).",
+      "artifacts": [
+        "checks\\round-0\\screenshot.png"
+      ],
+      "at_ms": 1797873212203
+    },
+    {
+      "round": 4,
+      "check": "game-self-test",
+      "passed": true,
+      "similarity": null,
+      "note": "The self-test plays the core loop: move (Opened problem 1 then problem 2; starter changed from reverseString() to isPalindrome() in all three languages.), act (Ran 3 automatic JavaScript tests: 3 passed with a correct answer; wrong answer was rejected.), hud (Problem list, description, signature, editor, JavaScript/Java/Python tabs, run/submit buttons, results and progress counter are all drawn; 60 problems loaded.).",
+      "artifacts": [
+        "checks\\round-0\\self-test.json"
+      ],
+      "at_ms": 1797873213403,
+      "claims": [
+        {
+          "title": "In play, the player moves",
+          "passed": true
+        },
+        {
+          "title": "In play, the player's main action works",
+          "passed": true
+        },
+        {
+          "title": "In play, the on-screen information is drawn",
+          "passed": true
+        },
+        {
+          "title": "Self-test step \"python\"",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 13 values (5 with a source, 8 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1797873213404,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    }
+  ],
+  "agent_session": null,
+  "agent_session_by": "opencode",
+  "capture_deep": true,
+  "allowed_actions": [],
+  "last_reply": "I'll start by investigating the Craft Anything workspace to understand what evidence exists, then build the application.There's prior work in the workspace. Let me inspect the existing app and the Craft Anything records.I found a nearly finished app from earlier rounds. Let me set a short checklist and run the same checks Craft Anything uses.The checks pass; one comparison is inherently unverifiable. I'll verify the content and the screenshot programmatically, then tighten the mechanics sheet.I found nine problems with only one test case. I'll add a second case to each so every problem checks typical and edge inputs in all three languages.Your practice site is ready: all 60 problems are listed by level, with JavaScript and Java editors, automatic tests on Run or Submit, and answers saved on your device as you type. I also kept Python as an extra language from the earlier round. Every problem now has two to four test cases, and I verified the trickier object and form cases with real Java runs. The screenshot and built-in self-check pass; Java needs internet to check, Python needs it once to load its engine, and there’s no original app to compare against, so the rules sheet’s numbers can’t be measured at runtime. A good next ask would be hints or worked solutions for the problems where you get stuck.",
+  "asset_budget_usd": 5.0,
+  "generate_assets": false
+}

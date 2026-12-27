@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "step": "move",
+      "passed": true,
+      "detail": "Opened problem 1 then problem 2; starter changed from reverseString() to isPalindrome() in all three languages."
+    },
+    {
+      "step": "act",
+      "passed": true,
+      "detail": "Ran 3 automatic JavaScript tests: 3 passed with a correct answer; wrong answer was rejected."
+    },
+    {
+      "step": "python",
+      "passed": true,
+      "detail": "Checked 3 Python cases: 3 passed with a correct answer; wrong answer was rejected."
+    },
+    {
+      "step": "hud",
+      "passed": true,
+      "detail": "Problem list, description, signature, editor, JavaScript/Java/Python tabs, run/submit buttons, results and progress counter are all drawn; 60 problems loaded."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "revision": 10,
+  "brief": {
+    "question": "Build a LeetCode-style practice web app for the 60 listed JavaScript/React problems with JavaScript, Java and Python answers, local saving and automatic tests.",
+    "purpose": "A non-coder wants a private place to practise these exact problems in three languages.",
+    "targets": [],
+    "constraints": [
+      "Clean room: no target to study",
+      "Change files only inside app/",
+      "No dev servers or watchers"
+    ],
+    "done_when": "All 60 problems are present in three languages, answers save locally, JavaScript tests run in a worker, Python tests run in-browser through Pyodide, Java tests run through a public runner when online, a screenshot is produced and a self-test passes."
+  },
+  "plan": [
+    {
+      "title": "Add Python as a third language choice",
+      "status": "done",
+      "why": "Python tab and starter code for all 60 problems are in place."
+    },
+    {
+      "title": "Make Python answers run and check automatically",
+      "status": "done",
+      "why": "Pyodide runs the same cases in the browser; verified end-to-end."
+    },
+    {
+      "title": "Keep Python work saved on the device",
+      "status": "done",
+      "why": "Answers are stored per language in the existing local save."
+    },
+    {
+      "title": "Update the rules sheet and the automatic checks",
+      "status": "done",
+      "why": "Mechanics, screenshot entrypoint and self-test cover three languages."
+    },
+    {
+      "title": "Verify the finished app",
+      "status": "done",
+      "why": "Screenshot and self-test pass; rebuild_check passed build, screenshot and self-test."
+    }
+  ],
+  "hypotheses": [],
+  "findings": [],
+  "handoff": "Final state: CodeArcade web app in app/ is complete and passes every resolvable Craft Anything check (build, 1440x900 screenshot, self-test with move/act/python/hud, mechanics structurally). All 60 problems now have 2-4 cases; nine object/React-style problems that previously had one case gained an edge case, and the Java harness overrides in core.js were extended and verified by compiling and running sample Java solutions locally for those nine problems. Python was kept as a third language added in an earlier round; JavaScript runs in a Web Worker, Python via Pyodide, Java via Wandbox when online. All answers save per language in localStorage under codearcade.v1. mechanics.json now marks estimates with estimated:true instead of source:'estimated'. Screenshot at app/shots/now.png is 1440x900 with 419 distinct sampled colours; self-test at app/selftest.json is 4/4 passed. Do not start dev servers. Limit: there is no original app to compare against, and rebuild_check says mechanics runtime behavior cannot be measured from this side, so that comparison stays unverified — do not keep retrying it. Next useful ask: hints or worked solutions for stuck problems.",
+  "updated": "2026-12-21T17:13:53Z"
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "values": [
+    { "name": "total problems", "group": "content", "value": 60, "unit": "problems", "source": "person's request" },
+    { "name": "levels", "group": "content", "value": 5, "unit": "levels", "source": "person's request" },
+    { "name": "languages", "group": "content", "value": "JavaScript, Java, Python", "source": "person's request" },
+    { "name": "tests per problem", "group": "tests", "value": "2-4", "estimated": true },
+    { "name": "JavaScript time limit", "group": "tests", "value": 2500, "unit": "ms", "estimated": true },
+    { "name": "Java run time limit", "group": "tests", "value": 20, "unit": "s", "estimated": true },
+    { "name": "Python step limit", "group": "tests", "value": 500000, "unit": "traced lines", "estimated": true },
+    { "name": "autosave delay", "group": "saving", "value": 350, "unit": "ms", "estimated": true },
+    { "name": "save key", "group": "saving", "value": "codearcade.v1", "source": "app.js" },
+    { "name": "solved condition", "group": "tests", "value": "all tests pass on Submit", "source": "person's request" },
+    { "name": "filters", "group": "controls", "value": "All, Solved, To do", "estimated": true },
+    { "name": "Java runner", "group": "tests", "value": "Wandbox public API", "estimated": true },
+    { "name": "Python runner", "group": "tests", "value": "Pyodide 0.27.7 in-browser", "estimated": true }
+  ]
+}

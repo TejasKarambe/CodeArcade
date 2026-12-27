@@ -1,0 +1,15 @@
+{
+  "id": "unk_61136cba2751aaab",
+  "revision": 2,
+  "question": "How should Java code be executed in the web app (browser cannot run Java natively)?",
+  "severity": "medium",
+  "domain": "general",
+  "status": "resolved",
+  "probes": [
+    "User preference",
+    "Common practice for coding platforms"
+  ],
+  "evidence_for": [],
+  "evidence_against": [],
+  "resolution": "Decided by the builder: the browser cannot execute Java, so Java answers are compiled and run through the free Wandbox public API when online; when offline the app shows a clear notice and still saves the code locally. JavaScript runs locally in a Web Worker. Verified with live test runs against problems 1, 11 and 21 and with the rebuild check's screenshot and self-test."
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "step": "move",
+      "passed": true,
+      "detail": "Opened problem 1 then problem 2; editor starter changed from reverseString() to isPalindrome()."
+    },
+    {
+      "step": "act",
+      "passed": true,
+      "detail": "Ran 3 automatic JavaScript tests: 3 passed with a correct answer; wrong answer was rejected."
+    },
+    {
+      "step": "hud",
+      "passed": true,
+      "detail": "Problem list, description, signature, editor, run/submit buttons, results and progress counter are all drawn; 60 problems loaded."
+    }
+  ]
+}

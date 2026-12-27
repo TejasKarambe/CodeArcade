@@ -1,0 +1,17 @@
+{
+  "id": "unk_dc85c2bb03b60a6b",
+  "revision": 2,
+  "question": "How can Python answers be checked automatically inside a browser app opened from a local file?",
+  "severity": "high",
+  "domain": "python runner",
+  "status": "resolved",
+  "probes": [
+    "Wandbox Python compilers: failed with OCI runtime error",
+    "Pyodide from file:// page: loaded and ran Python",
+    "Full app run: Python answer passed all cases",
+    "sys.settrace step limit: works when set before calling the user's function"
+  ],
+  "evidence_for": [],
+  "evidence_against": [],
+  "resolution": "Python answers are checked with Pyodide 0.27.7 loaded from jsDelivr into the page; probes showed a file:// page in headless Edge loads and runs Python, and a full app run with a correct answer passed all three test cases. A generated sys.settrace step limit stops runaway loops. Wandbox was tried first but returned 'OCI runtime error: crun: clone: Resource temporarily unavailable' for every Python compiler, so it was not used."
+}

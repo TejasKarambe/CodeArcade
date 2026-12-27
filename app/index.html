@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeArcade — 60 Practice Problems</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">&lt;/&gt;</span>
+      <span class="brand-name">CodeArcade</span>
+      <span class="brand-sub">60 problems · JavaScript + Java + Python</span>
+    </div>
+    <div class="top-actions">
+      <div class="progress-wrap" title="Problems solved">
+        <span class="progress-label">Solved</span>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+        <span id="progressText" class="progress-text">0 / 60</span>
+      </div>
+      <div class="lang-switch" role="tablist" aria-label="Language">
+        <button class="lang-btn active" data-lang="js" role="tab">JavaScript</button>
+        <button class="lang-btn" data-lang="java" role="tab">Java</button>
+        <button class="lang-btn" data-lang="py" role="tab">Python</button>
+      </div>
+      <button id="resetBtn" class="ghost-btn" title="Erase saved work">Reset</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-tools">
+        <input id="searchInput" class="search" type="search" placeholder="Search problems…" aria-label="Search problems" />
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="solved">Solved</button>
+          <button class="filter-btn" data-filter="todo">To do</button>
+        </div>
+      </div>
+      <div id="problemList" class="problem-list" aria-label="Problem list"></div>
+      <div class="side-foot"><span id="localStatus">● Saved on this device</span></div>
+    </aside>
+
+    <section class="workspace">
+      <div class="desc-pane" id="descPane">
+        <div class="desc-head">
+          <div>
+            <div class="problem-index" id="problemIndex">Problem 1</div>
+            <h1 id="problemTitle">Reverse a string</h1>
+          </div>
+          <div class="chips">
+            <span id="levelChip" class="chip level-chip">Level 1</span>
+            <span id="solvedChip" class="chip solved-chip hidden">✓ Solved</span>
+          </div>
+        </div>
+        <div class="desc-body">
+          <p id="problemDesc" class="desc-text"></p>
+          <div class="sig-box">
+            <span class="sig-label">Function to write</span>
+            <code id="problemSig">reverseString(str)</code>
+          </div>
+          <h3>Example tests</h3>
+          <div id="sampleTests" class="sample-tests"></div>
+          <div class="java-note hidden" id="runnerNote">
+            Java and Python use free online engines, so an internet connection is needed the first time you check an answer. Your code is always saved on this device.
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-pane">
+        <div class="editor-toolbar">
+          <div class="editor-tabs">
+            <button class="file-tab active" id="fileTab">solution<code id="fileExt">.js</code></button>
+          </div>
+          <div class="editor-actions">
+            <span id="saveHint" class="save-hint">Saved</span>
+            <button id="formatBtn" class="ghost-btn small" title="Reset to starter code">Reset code</button>
+            <button id="runBtn" class="run-btn">▶ Run tests</button>
+            <button id="submitBtn" class="submit-btn">Submit</button>
+          </div>
+        </div>
+        <div class="editor-wrap">
+          <div id="lineNums" class="line-nums" aria-hidden="true"></div>
+          <div id="editorCodeArea" class="editor-code-area">
+            <div id="activeLine" class="active-line" aria-hidden="true"></div>
+            <pre id="highlight" class="editor-highlight" aria-hidden="true"><code id="highlightCode"></code></pre>
+            <textarea id="editor" class="editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Code editor"></textarea>
+          </div>
+        </div>
+        <div class="results-pane" id="resultsPane">
+          <div class="results-head">
+            <span>Test results</span>
+            <span id="resultSummary" class="result-summary">Press Run to check your answer</span>
+          </div>
+          <div id="resultList" class="result-list">
+            <div class="empty-state">Your test cases will appear here after you run your code.</div>
+          </div>
+          <div id="consoleOut" class="console-out hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="problems.js"></script>
+  <script src="core.js"></script>
+  <script src="highlighter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
