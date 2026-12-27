@@ -214,6 +214,9 @@
       els.runnerNote.textContent = "Java runs through a free online runner, so an internet connection is needed to check Java answers. Your code is always saved on this device.";
     }
     els.editor.value = codeFor(p, lang);
+    els.editor.scrollTop = 0;
+    els.editor.scrollLeft = 0;
+    try { els.editor.setSelectionRange(0, 0); } catch (e) {}
     if (els.editorWrap) {
       els.editorWrap.classList.toggle("lang-py", lang === "py");
     }
@@ -289,6 +292,7 @@
   });
   els.editor.addEventListener("scroll", syncEditorScroll);
   els.editor.addEventListener("click", updateActiveLine);
+  els.editor.addEventListener("mouseup", updateActiveLine);
   els.editor.addEventListener("keyup", updateActiveLine);
   els.editor.addEventListener("focus", updateActiveLine);
   els.editor.addEventListener("keydown", function (e) {
