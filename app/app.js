@@ -284,6 +284,179 @@
     toastTimer = setTimeout(function () { els.toast.classList.add("hidden"); }, 3200);
   }
 
+  /* ---------- smart editing helpers (brackets, quotes, indentation) ---------- */
+  const OPEN_TO_CLOSE = { "(": ")", "[": "]", "{": "}" };
+  const CLOSE_TO_OPEN = { ")": "(", "]": "[", "}": "{" };
+  const QUOTE_CHARS = new Set(['"', "'", "`"]);
+
+  function isEscaped(text, index) {
+    let count = 0;
+    for (let i = index - 1; i >= 0 && text[i] === "\\"; i--) count++;
+    return count % 2 === 1;
+  }
+
+  function isWordChar(ch, lang) {
+    if (!ch) return false;
+    return lang === "js" ? /[A-Za-z0-9_$]/.test(ch) : /[A-Za-z0-9_]/.test(ch);
+  }
+
+  function isPythonStringPrefix(text, index) {
+    let start = index;
+    while (start > 0 && start > index - 2 && /[rRbBuUfF]/.test(text[start - 1])) {
+      start--;
+    }
+    if (index - start === 0) return false;
+    if (start > 0 && /[A-Za-z0-9_]/.test(text[start - 1])) return false;
+    return /^(r|b|u|f|fr|rf|br|rb)$/.test(text.slice(start, index).toLowerCase());
+  }
+
+  function shouldAutoCloseAfter(nextChar) {
+    return !nextChar || /[\s)\]}.,;:]/.test(nextChar);
+  }
+
+  function scanCodeUpTo(text, pos, lang) {
+    const isPy = lang === "py";
+    const isJs = lang === "js";
+    let mode = "code"; // "code" | "line-comment" | "block-comment" | "string"
+    let quote = "";
+    let triple = false;
+    let lastCodeChar = "";
+    const stack = [];
+    const tplBraceStack = [];
+
+    for (let i = 0; i < pos; i++) {
+      const c = text[i];
+      const next = text[i + 1];
+
+      if (mode === "line-comment") {
+        if (c === "\n") {
+          mode = "code";
+          lastCodeChar = "";
+        }
+        continue;
+      }
+      if (mode === "block-comment") {
+        if (c === "*" && next === "/") {
+          mode = "code";
+          i++;
+        }
+        continue;
+      }
+      if (mode === "string") {
+        if (c === "\\") {
+          i++;
+          continue;
+        }
+        if (triple) {
+          if (text.startsWith(quote, i)) {
+            mode = "code";
+            lastCodeChar = quote[0];
+            i += 2;
+          }
+          continue;
+        }
+        if (isJs && quote === "`" && c === "$" && next === "{") {
+          tplBraceStack.push(stack.length);
+          stack.push({ ch: "{", index: i });
+          mode = "code";
+          lastCodeChar = "{";
+          i++;
+          continue;
+        }
+        if (c === quote) {
+          mode = "code";
+          lastCodeChar = quote;
+          continue;
+        }
+        if (c === "\n" && !(isJs && quote === "`")) {
+          mode = "code";
+          lastCodeChar = "";
+        }
+        continue;
+      }
+
+      // mode === "code"
+      if (c === "\n") {
+        lastCodeChar = "";
+        continue;
+      }
+      if (isPy && c === "#") {
+        mode = "line-comment";
+        continue;
+      }
+      if (!isPy && c === "/" && next === "/") {
+        mode = "line-comment";
+        i++;
+        continue;
+      }
+      if (!isPy && c === "/" && next === "*") {
+        mode = "block-comment";
+        i++;
+        continue;
+      }
+      if ((isPy && (text.startsWith('"""', i) || text.startsWith("'''", i))) ||
+          (lang === "java" && text.startsWith('"""', i))) {
+        mode = "string";
+        quote = text.slice(i, i + 3);
+        triple = true;
+        i += 2;
+        continue;
+      }
+      if (c === '"' || c === "'" || (isJs && c === "`")) {
+        mode = "string";
+        quote = c;
+        triple = false;
+        continue;
+      }
+      if (c === "(" || c === "[" || c === "{") {
+        stack.push({ ch: c, index: i });
+      } else if (c === ")" || c === "]" || c === "}") {
+        if (isJs && c === "}" && tplBraceStack.length > 0 &&
+            stack.length - 1 === tplBraceStack[tplBraceStack.length - 1]) {
+          stack.pop();
+          tplBraceStack.pop();
+          mode = "string";
+          quote = "`";
+          triple = false;
+          continue;
+        }
+        if (stack.length > 0 && OPEN_TO_CLOSE[stack[stack.length - 1].ch] === c) {
+          stack.pop();
+        }
+      }
+      if (c !== " " && c !== "\t" && c !== "\r") {
+        lastCodeChar = c;
+      }
+    }
+
+    return {
+      context: mode === "line-comment" || mode === "block-comment" ? "comment" : mode,
+      lastCodeChar: lastCodeChar,
+      stack: stack,
+    };
+  }
+
+  function findMatchingOpenIndent(text, stack, closeChar) {
+    const targetOpen = CLOSE_TO_OPEN[closeChar];
+    if (!targetOpen) return null;
+    for (let i = stack.length - 1; i >= 0; i--) {
+      if (stack[i].ch === targetOpen) {
+        const lineStart = text.lastIndexOf("\n", stack[i].index - 1) + 1;
+        const line = text.slice(lineStart, stack[i].index);
+        const m = /^[\t ]*/.exec(line);
+        return m ? m[0] : "";
+      }
+    }
+    return null;
+  }
+
+  function replaceEditorRange(el, start, end, text, selStart, selEnd) {
+    el.value = el.value.slice(0, start) + text + el.value.slice(end);
+    el.selectionStart = selStart;
+    el.selectionEnd = selEnd === undefined ? selStart : selEnd;
+    el.dispatchEvent(new Event("input"));
+  }
+
   /* ---------- events ---------- */
   els.editor.addEventListener("input", function () {
     state.solutions[key(state.current, state.lang)] = els.editor.value;
@@ -296,29 +469,181 @@
   els.editor.addEventListener("keyup", updateActiveLine);
   els.editor.addEventListener("focus", updateActiveLine);
   els.editor.addEventListener("keydown", function (e) {
-    const indent = state.lang === "py" ? "    " : "  ";
-    if (e.key === "Tab") {
+    if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    const lang = state.lang;
+    const indent = lang === "py" ? "    " : "  ";
+    const value = this.value;
+    const s = this.selectionStart;
+    const en = this.selectionEnd;
+    const k = e.key;
+
+    // Tab / Shift+Tab indentation (single line & multi-line selection)
+    if (k === "Tab") {
       e.preventDefault();
-      const s = this.selectionStart, en = this.selectionEnd;
-      this.value = this.value.slice(0, s) + indent + this.value.slice(en);
-      this.selectionStart = this.selectionEnd = s + indent.length;
-      this.dispatchEvent(new Event("input"));
-    } else if (e.key === "Enter") {
-      const s = this.selectionStart, en = this.selectionEnd;
-      const lineStart = this.value.lastIndexOf("\n", s - 1) + 1;
-      const currentLine = this.value.slice(lineStart, s);
+      if (e.shiftKey) {
+        const lineStart = value.lastIndexOf("\n", s - 1) + 1;
+        const lineEnd = value.indexOf("\n", en);
+        const blockEnd = lineEnd < 0 ? value.length : lineEnd;
+        const lines = value.slice(lineStart, blockEnd).split("\n");
+        let firstRemoved = 0;
+        let totalRemoved = 0;
+        const out = lines.map(function (line, idx) {
+          let rm = 0;
+          if (line.startsWith("\t")) rm = 1;
+          else {
+            while (rm < indent.length && line[rm] === " ") rm++;
+          }
+          if (idx === 0) firstRemoved = rm;
+          totalRemoved += rm;
+          return line.slice(rm);
+        });
+        const newSelStart = Math.max(lineStart, s - firstRemoved);
+        const newSelEnd = Math.max(newSelStart, en - totalRemoved);
+        replaceEditorRange(this, lineStart, blockEnd, out.join("\n"), newSelStart, newSelEnd);
+        return;
+      }
+      if (s !== en && value.slice(s, en).indexOf("\n") >= 0) {
+        const lineStart = value.lastIndexOf("\n", s - 1) + 1;
+        const lineEnd = value.indexOf("\n", en);
+        const blockEnd = lineEnd < 0 ? value.length : lineEnd;
+        const lines = value.slice(lineStart, blockEnd).split("\n");
+        const out = lines.map(function (line) { return indent + line; });
+        replaceEditorRange(
+          this,
+          lineStart,
+          blockEnd,
+          out.join("\n"),
+          s + indent.length,
+          en + indent.length * lines.length
+        );
+        return;
+      }
+      replaceEditorRange(this, s, en, indent, s + indent.length);
+      return;
+    }
+
+    // Backspace deletes empty matching bracket/quote pairs together
+    if (k === "Backspace" && s === en && s > 0) {
+      const prev = value[s - 1];
+      const next = value[s];
+      const isBracketPair = OPEN_TO_CLOSE[prev] === next;
+      const isQuotePair = QUOTE_CHARS.has(prev) && prev === next &&
+        (prev !== "`" || lang === "js") && !isEscaped(value, s - 1);
+      if (isBracketPair || isQuotePair) {
+        e.preventDefault();
+        replaceEditorRange(this, s - 1, s + 1, "", s - 1);
+        return;
+      }
+    }
+
+    // Opening brackets & quotes: wrap selection or auto-close pair
+    const isOpenBracket = Object.prototype.hasOwnProperty.call(OPEN_TO_CLOSE, k);
+    const isQuote = QUOTE_CHARS.has(k) && (k !== "`" || lang === "js");
+
+    if (isOpenBracket || isQuote) {
+      const closeChar = isOpenBracket ? OPEN_TO_CLOSE[k] : k;
+
+      // Wrap selected text
+      if (s !== en) {
+        e.preventDefault();
+        const selected = value.slice(s, en);
+        replaceEditorRange(this, s, en, k + selected + closeChar, s + 1, en + 1);
+        return;
+      }
+
+      const prevChar = s > 0 ? value[s - 1] : "";
+      const nextChar = value[s] || "";
+
+      // Skip over an existing matching closing quote
+      if (isQuote && nextChar === k && !isEscaped(value, s)) {
+        e.preventDefault();
+        this.selectionStart = this.selectionEnd = s + 1;
+        updateActiveLine();
+        return;
+      }
+
+      if (isEscaped(value, s)) return;
+
+      if (isQuote) {
+        if (!shouldAutoCloseAfter(nextChar)) return;
+        if (prevChar === k) return;
+        if (k === "'" && isWordChar(prevChar, lang) && !(lang === "py" && isPythonStringPrefix(value, s))) {
+          return;
+        }
+        const scan = scanCodeUpTo(value, s, lang);
+        if (scan.context !== "code") return;
+        e.preventDefault();
+        replaceEditorRange(this, s, en, k + closeChar, s + 1);
+        return;
+      }
+
+      // Opening bracket
+      if (!shouldAutoCloseAfter(nextChar)) return;
+      e.preventDefault();
+      replaceEditorRange(this, s, en, k + closeChar, s + 1);
+      return;
+    }
+
+    // Closing brackets: skip over matching closer or auto-dedent on blank indented line
+    if (Object.prototype.hasOwnProperty.call(CLOSE_TO_OPEN, k) && s === en) {
+      if (value[s] === k) {
+        e.preventDefault();
+        this.selectionStart = this.selectionEnd = s + 1;
+        updateActiveLine();
+        return;
+      }
+      const lineStart = value.lastIndexOf("\n", s - 1) + 1;
+      const beforeOnLine = value.slice(lineStart, s);
+      if (/^[\t ]+$/.test(beforeOnLine)) {
+        const scan = scanCodeUpTo(value, s, lang);
+        if (scan.context === "code") {
+          const targetIndent = findMatchingOpenIndent(value, scan.stack, k);
+          if (targetIndent !== null && targetIndent !== beforeOnLine) {
+            e.preventDefault();
+            replaceEditorRange(this, lineStart, s, targetIndent + k, lineStart + targetIndent.length + 1);
+            return;
+          }
+        }
+      }
+      return;
+    }
+
+    // Smart Enter indentation (including expanding between matching brackets)
+    if (k === "Enter") {
+      const lineStart = value.lastIndexOf("\n", s - 1) + 1;
+      const lineEnd = value.indexOf("\n", en);
+      const afterOnLine = lineEnd < 0 ? value.slice(en) : value.slice(en, lineEnd);
+      const currentLine = value.slice(lineStart, s);
       const match = /^[\t ]*/.exec(currentLine);
-      let nextIndent = match ? match[0] : "";
-      const trimmed = currentLine.trimEnd();
-      if (state.lang === "py" ? trimmed.endsWith(":") : trimmed.endsWith("{")) {
-        nextIndent += indent;
+      const currentIndent = match ? match[0] : "";
+      const scan = scanCodeUpTo(value, s, lang);
+      const afterLeadMatch = /^[\t ]*/.exec(afterOnLine);
+      const afterLeadLen = afterLeadMatch ? afterLeadMatch[0].length : 0;
+      const nextNonSpace = afterOnLine[afterLeadLen] || "";
+      const lastCode = scan.lastCodeChar;
+      const isBetweenPair = scan.context === "code" &&
+        Object.prototype.hasOwnProperty.call(OPEN_TO_CLOSE, lastCode) &&
+        OPEN_TO_CLOSE[lastCode] === nextNonSpace;
+
+      if (isBetweenPair) {
+        e.preventDefault();
+        const innerIndent = currentIndent + indent;
+        const ins = "\n" + innerIndent + "\n" + currentIndent;
+        replaceEditorRange(this, s, en + afterLeadLen, ins, s + 1 + innerIndent.length);
+        return;
+      }
+
+      let nextIndent = currentIndent;
+      if (scan.context !== "string") {
+        const opensBlock = lang === "py"
+          ? (lastCode === ":" || lastCode === "{" || lastCode === "[" || lastCode === "(")
+          : (lastCode === "{" || lastCode === "[" || lastCode === "(");
+        if (opensBlock) nextIndent += indent;
       }
       if (nextIndent.length > 0) {
         e.preventDefault();
         const ins = "\n" + nextIndent;
-        this.value = this.value.slice(0, s) + ins + this.value.slice(en);
-        this.selectionStart = this.selectionEnd = s + ins.length;
-        this.dispatchEvent(new Event("input"));
+        replaceEditorRange(this, s, en, ins, s + ins.length);
       }
     }
   });
